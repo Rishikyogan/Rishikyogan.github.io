@@ -1,97 +1,92 @@
-import { Code, Wrench, Library, Users } from 'lucide-react';
+import { Code2, Database, Cpu, ArrowUpRight, Globe, BarChart3 } from 'lucide-react';
 
-const skillCategories = [
+const services = [
   {
-    title: 'Programming Languages',
-    icon: Code,
-    skills: ['Python', 'C', 'HTML', 'CSS', 'JavaScript', 'SQL'],
-    color: 'primary',
+    icon: Globe,
+    title: 'Web Development',
+    description: 'Building responsive, user-friendly interfaces with modern web technologies like React, JavaScript, and CSS.',
   },
   {
-    title: 'Tools & Platforms',
-    icon: Wrench,
-    skills: ['VS Code', 'Jupyter Notebook', 'Google Colab', 'Power BI', 'Tableau', 'Excel', 'GitHub', 'Figma'],
-    color: 'secondary',
+    icon: BarChart3,
+    title: 'Data Analytics',
+    description: 'Extracting insights from data using Python, Pandas, and visualization tools like Power BI and Tableau.',
   },
   {
-    title: 'Libraries & Technologies',
-    icon: Library,
-    skills: ['NumPy', 'Pandas', 'Matplotlib', 'MongoDB', 'Firebase', 'EJS'],
-    color: 'primary',
+    icon: Cpu,
+    title: 'Embedded Systems',
+    description: 'Interfacing sensors and microcontrollers for real-world applications using Embedded C and I2C protocols.',
   },
   {
-    title: 'Soft Skills',
-    icon: Users,
-    skills: ['Excellent Communication', 'Rapport Building', 'Time Management', 'Problem Solving', 'Team Collaboration'],
-    color: 'secondary',
+    icon: Code2,
+    title: 'Problem Solving',
+    description: 'Strong foundations in DSA with Python, tackling complex problems with elegant solutions.',
   },
+];
+
+const skills = [
+  'Python', 'JavaScript', 'C', 'HTML', 'CSS', 'SQL',
+  'React', 'NumPy', 'Pandas', 'MongoDB', 'Firebase',
+  'VS Code', 'Power BI', 'Tableau', 'GitHub', 'Figma',
 ];
 
 const SkillsSection = () => {
   return (
     <section id="skills" className="relative overflow-hidden">
       {/* Background decorations */}
-      <div className="absolute left-0 top-1/3 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-      <div className="absolute right-0 bottom-1/3 w-72 h-72 bg-secondary/5 rounded-full blur-3xl" />
+      <div className="absolute right-0 top-1/3 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
 
       <div className="section-container relative">
-        <div className="text-center mb-16">
-          <p className="text-primary font-medium mb-2 font-display tracking-wide">What I Work With</p>
-          <h2 className="section-title">
-            Skills & <span className="text-gradient">Technologies</span>
-          </h2>
-          <p className="section-subtitle max-w-2xl mx-auto">
-            A comprehensive toolkit spanning development, analytics, and collaboration
+        {/* Services Header */}
+        <div className="grid lg:grid-cols-2 gap-8 mb-16">
+          <div>
+            <p className="text-primary font-medium mb-2 font-display tracking-wide">My Services</p>
+            <h2 className="section-title">
+              I'm your development partner. Let's transform your vision into 
+              <span className="text-primary"> reality</span>.
+            </h2>
+          </div>
+          <p className="text-muted-foreground text-lg self-end">
+            Let me make your digital presence stand out, whether it's a new application, 
+            data analysis project, or embedded system solution.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {skillCategories.map((category, categoryIndex) => (
+        {/* Services Grid */}
+        <div className="grid md:grid-cols-2 gap-4 mb-20">
+          {services.map((service, index) => (
             <div
-              key={category.title}
-              className="group p-6 rounded-xl border border-border bg-card/30 backdrop-blur-sm hover:border-primary/30 transition-all duration-300"
+              key={service.title}
+              className="service-card flex items-center justify-between"
             >
-              <div className="flex items-center gap-4 mb-6">
-                <div className={`p-3 rounded-lg ${
-                  category.color === 'primary' ? 'bg-primary/10' : 'bg-secondary/10'
-                } group-hover:${
-                  category.color === 'primary' ? 'bg-primary/20' : 'bg-secondary/20'
-                } transition-colors`}>
-                  <category.icon 
-                    size={24} 
-                    className={category.color === 'primary' ? 'text-primary' : 'text-secondary'} 
-                  />
+              <div className="flex items-center gap-4">
+                <div className="p-3 rounded-xl bg-muted group-hover:bg-primary/10 transition-colors">
+                  <service.icon size={24} className="text-foreground group-hover:text-primary transition-colors" />
                 </div>
-                <h3 className="text-xl font-semibold text-foreground font-display">{category.title}</h3>
+                <span className="text-lg font-medium text-foreground font-display">{service.title}</span>
               </div>
-
-              <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill, skillIndex) => (
-                  <span
-                    key={skill}
-                    className={`px-4 py-2 text-sm rounded-lg border transition-all duration-300 hover:-translate-y-0.5 cursor-default ${
-                      category.color === 'primary'
-                        ? 'bg-primary/5 border-primary/20 text-foreground hover:bg-primary/10 hover:border-primary/40'
-                        : 'bg-secondary/5 border-secondary/20 text-foreground hover:bg-secondary/10 hover:border-secondary/40'
-                    }`}
-                    style={{ animationDelay: `${(categoryIndex * 100) + (skillIndex * 50)}ms` }}
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
+              <ArrowUpRight size={20} className="text-muted-foreground group-hover:text-primary transition-colors" />
             </div>
           ))}
         </div>
 
-        {/* Additional Skills Summary */}
-        <div className="mt-12 text-center">
-          <p className="text-muted-foreground">
-            Also familiar with: <span className="text-foreground">Machine Learning basics</span>, 
-            <span className="text-foreground"> Embedded C</span>, 
-            <span className="text-foreground"> I2C Protocol</span>, and 
-            <span className="text-foreground"> Microcontroller Programming</span>
-          </p>
+        {/* Skills Section */}
+        <div className="text-center mb-12">
+          <p className="text-primary font-medium mb-2 font-display tracking-wide">Technologies</p>
+          <h3 className="text-2xl font-bold font-display mb-8">
+            Skills & <span className="text-primary">Tools</span>
+          </h3>
+        </div>
+
+        <div className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
+          {skills.map((skill, index) => (
+            <span
+              key={skill}
+              className="px-5 py-2.5 text-sm rounded-full border border-border bg-card/50 text-foreground 
+                         hover:border-primary/50 hover:bg-primary/10 transition-all duration-300 cursor-default"
+            >
+              {skill}
+            </span>
+          ))}
         </div>
       </div>
     </section>
