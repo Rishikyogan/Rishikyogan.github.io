@@ -88,7 +88,7 @@ export default {
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'hero-pattern': 'radial-gradient(circle at 50% 0%, hsl(175 80% 50% / 0.08) 0%, transparent 50%)',
+        'hero-pattern': 'radial-gradient(circle at 50% 0%, hsl(199 89% 48% / 0.06) 0%, transparent 50%)',
       },
     },
   },
