@@ -7,28 +7,22 @@ import { useToast } from '@/hooks/use-toast';
 
 const contactInfo = [
   {
+    icon: Phone,
+    label: 'Call',
+    value: '+91 9566759062',
+    href: 'tel:+919566759062',
+  },
+  {
     icon: Mail,
     label: 'Email',
     value: 'rishikyogan48@gmail.com',
     href: 'mailto:rishikyogan48@gmail.com',
   },
   {
-    icon: Phone,
-    label: 'Phone',
-    value: '+91 9566759062',
-    href: 'tel:+919566759062',
-  },
-  {
-    icon: Linkedin,
-    label: 'LinkedIn',
-    value: 'Rishik Yogan',
-    href: 'https://www.linkedin.com/in/rishik-yogan-0b91ba26a',
-  },
-  {
-    icon: Github,
-    label: 'GitHub',
-    value: 'Rishikyogan',
-    href: 'https://github.com/Rishikyogan',
+    icon: MapPin,
+    label: 'Location',
+    value: 'Chennai, India',
+    href: '#',
   },
 ];
 
@@ -45,7 +39,6 @@ const ContactSection = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
     toast({
@@ -65,100 +58,71 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="relative">
-      {/* Background decorations */}
-      <div className="absolute left-0 bottom-0 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
-      <div className="absolute right-1/4 top-1/4 w-48 h-48 bg-secondary/5 rounded-full blur-3xl" />
-
+    <section id="contact" className="relative bg-card/20">
       <div className="section-container">
+        {/* Header */}
         <div className="text-center mb-16">
-          <p className="text-primary font-medium mb-2 font-display tracking-wide">Get In Touch</p>
-          <h2 className="section-title">
-            Let's <span className="text-gradient">Connect</span>
-          </h2>
-          <p className="section-subtitle max-w-2xl mx-auto">
-            Have a project in mind or just want to say hi? Feel free to reach out!
+          <p className="text-primary font-medium mb-2 font-display tracking-wide">
+            Have any projects in mind?
           </p>
+          <h2 className="section-title">
+            Let's <span className="text-primary">Connect</span>
+          </h2>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
-          {/* Contact Info */}
-          <div>
-            <h3 className="text-xl font-semibold text-foreground mb-6 font-display">
-              Contact Information
-            </h3>
-            
-            <div className="space-y-4 mb-8">
-              {contactInfo.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target={item.href.startsWith('http') ? '_blank' : undefined}
-                  rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="flex items-center gap-4 p-4 rounded-xl border border-border bg-card/30 backdrop-blur-sm hover:border-primary/50 hover:bg-card/50 transition-all duration-300 group"
-                >
-                  <div className="p-3 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
-                    <item.icon size={20} className="text-primary" />
-                  </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">{item.label}</p>
-                    <p className="text-foreground font-medium">{item.value}</p>
-                  </div>
-                </a>
-              ))}
-            </div>
+        {/* Contact Info Cards */}
+        <div className="grid md:grid-cols-3 gap-6 mb-16 max-w-4xl mx-auto">
+          {contactInfo.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              className="flex flex-col items-center text-center p-6 rounded-2xl border border-border bg-card/50 
+                         hover:border-primary/50 hover:bg-card transition-all duration-300 group"
+            >
+              <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-4 
+                              group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
+                <item.icon size={24} className="text-primary group-hover:text-primary-foreground transition-colors" />
+              </div>
+              <h4 className="font-semibold text-foreground font-display mb-1">{item.label}</h4>
+              <p className="text-sm text-muted-foreground">{item.value}</p>
+            </a>
+          ))}
+        </div>
 
-            {/* Location */}
-            <div className="flex items-center gap-3 text-muted-foreground">
-              <MapPin size={18} className="text-primary" />
-              <span>Chennai, India</span>
-            </div>
-          </div>
-
-          {/* Contact Form */}
-          <div className="p-6 rounded-xl border border-border bg-card/30 backdrop-blur-sm">
-            <h3 className="text-xl font-semibold text-foreground mb-6 font-display">
+        {/* Contact Form */}
+        <div className="max-w-2xl mx-auto">
+          <div className="p-8 rounded-2xl border border-border bg-card/50">
+            <h3 className="text-xl font-semibold text-foreground mb-6 font-display text-center">
               Send a Message
             </h3>
             
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
-                  Name
-                </label>
-                <Input
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Your name"
-                  required
-                  className="bg-muted/50 border-border focus:border-primary"
-                />
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid md:grid-cols-2 gap-5">
+                <div>
+                  <Input
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Your name"
+                    required
+                    className="bg-muted/50 border-border focus:border-primary h-12"
+                  />
+                </div>
+                <div>
+                  <Input
+                    name="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="your.email@example.com"
+                    required
+                    className="bg-muted/50 border-border focus:border-primary h-12"
+                  />
+                </div>
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
-                  Email
-                </label>
-                <Input
-                  id="email"
-                  name="email"
-                  type="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="your.email@example.com"
-                  required
-                  className="bg-muted/50 border-border focus:border-primary"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
-                  Message
-                </label>
                 <Textarea
-                  id="message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
@@ -181,12 +145,38 @@ const ContactSection = () => {
                 ) : (
                   <>
                     <Send size={18} />
-                    Send Message
+                    Book Now
                   </>
                 )}
               </Button>
             </form>
           </div>
+        </div>
+
+        {/* Social Links */}
+        <div className="flex justify-center gap-4 mt-12">
+          <a
+            href="https://github.com/Rishikyogan"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-3 rounded-full border border-border hover:border-primary hover:bg-primary/10 transition-all duration-300"
+          >
+            <Github size={20} className="text-muted-foreground hover:text-primary" />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/rishik-yogan-0b91ba26a"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-3 rounded-full border border-border hover:border-primary hover:bg-primary/10 transition-all duration-300"
+          >
+            <Linkedin size={20} className="text-muted-foreground hover:text-primary" />
+          </a>
+          <a
+            href="mailto:rishikyogan48@gmail.com"
+            className="p-3 rounded-full border border-border hover:border-primary hover:bg-primary/10 transition-all duration-300"
+          >
+            <Mail size={20} className="text-muted-foreground hover:text-primary" />
+          </a>
         </div>
       </div>
     </section>

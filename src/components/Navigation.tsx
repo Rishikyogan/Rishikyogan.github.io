@@ -1,13 +1,12 @@
 import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, MessageSquare } from 'lucide-react';
 import { Button } from './ui/button';
 
 const navItems = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#projects' },
+  { label: 'Services', href: '#skills' },
+  { label: 'Portfolio', href: '#projects' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -20,7 +19,6 @@ const Navigation = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
       
-      // Update active section based on scroll position
       const sections = navItems.map(item => item.href.slice(1));
       for (const section of sections.reverse()) {
         const element = document.getElementById(section);
@@ -47,7 +45,7 @@ const Navigation = () => {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-background/80 backdrop-blur-lg border-b border-border'
+          ? 'bg-background/90 backdrop-blur-lg border-b border-border'
           : 'bg-transparent'
       }`}
     >
@@ -56,13 +54,18 @@ const Navigation = () => {
           {/* Logo */}
           <a
             href="#home"
-            className="text-xl font-bold font-display text-gradient"
+            className="flex items-center gap-2"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick('#home');
             }}
           >
-            RY<span className="text-foreground">.</span>
+            <span className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-primary-foreground font-bold font-display text-lg">
+              RY
+            </span>
+            <span className="text-xl font-bold font-display text-foreground">
+              Portfolio
+            </span>
           </a>
 
           {/* Desktop Navigation */}
@@ -82,6 +85,19 @@ const Navigation = () => {
                 {item.label}
               </a>
             ))}
+          </div>
+
+          {/* CTA Button */}
+          <div className="hidden md:block">
+            <Button 
+              variant="hero" 
+              size="sm"
+              onClick={() => handleNavClick('#contact')}
+              className="gap-2"
+            >
+              <MessageSquare size={16} />
+              Let's Talk
+            </Button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -114,6 +130,15 @@ const Navigation = () => {
                   {item.label}
                 </a>
               ))}
+              <Button 
+                variant="hero" 
+                size="sm"
+                onClick={() => handleNavClick('#contact')}
+                className="gap-2 w-fit mt-2"
+              >
+                <MessageSquare size={16} />
+                Let's Talk
+              </Button>
             </div>
           </div>
         )}
