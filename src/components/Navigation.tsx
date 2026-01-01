@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, MessageSquare } from 'lucide-react';
+import { Menu, X, Linkedin } from 'lucide-react';
 import { Button } from './ui/button';
 
 const navItems = [
@@ -7,7 +7,6 @@ const navItems = [
   { label: 'About', href: '#about' },
   { label: 'Services', href: '#skills' },
   { label: 'Portfolio', href: '#projects' },
-  { label: 'Contact', href: '#contact' },
 ];
 
 const Navigation = () => {
@@ -89,15 +88,20 @@ const Navigation = () => {
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <Button 
-              variant="hero" 
-              size="sm"
-              onClick={() => handleNavClick('#contact')}
-              className="gap-2"
+            <a
+              href="https://www.linkedin.com/in/rishik-yogan-0b91ba26a"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <MessageSquare size={16} />
-              Let's Talk
-            </Button>
+              <Button 
+                variant="hero" 
+                size="sm"
+                className="gap-2"
+              >
+                <Linkedin size={16} />
+                Connect
+              </Button>
+            </a>
           </div>
 
           {/* Mobile Menu Button */}
@@ -130,15 +134,20 @@ const Navigation = () => {
                   {item.label}
                 </a>
               ))}
-              <Button 
-                variant="hero" 
-                size="sm"
-                onClick={() => handleNavClick('#contact')}
-                className="gap-2 w-fit mt-2"
+              <a
+                href="https://www.linkedin.com/in/rishik-yogan-0b91ba26a"
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                <MessageSquare size={16} />
-                Let's Talk
-              </Button>
+                <Button 
+                  variant="hero" 
+                  size="sm"
+                  className="gap-2 w-fit mt-2"
+                >
+                  <Linkedin size={16} />
+                  Connect
+                </Button>
+              </a>
             </div>
           </div>
         )}

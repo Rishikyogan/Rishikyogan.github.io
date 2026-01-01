@@ -17,13 +17,6 @@ const socialLinks = [
 ];
 
 const HeroSection = () => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <section
       id="home"
@@ -49,27 +42,30 @@ const HeroSection = () => {
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 animate-fade-up delay-100 font-display leading-tight">
               Rishik Yogan S
               <br />
-              <span className="text-primary">Developer</span> Based
-              <br />
-              In India
+              <span className="text-primary">Aspiring</span> Developer
             </h1>
 
             {/* Description */}
             <p className="text-muted-foreground text-lg mb-8 animate-fade-up delay-200 max-w-lg">
-              A Passionate Developer With Experience In Frontend Development, 
-              Data Analytics, And Embedded Systems. Always Excited To Build 
-              Practical, Scalable Solutions!
+              A B.Tech IT Student Exploring Full Stack Development, Data Science, 
+              And Embedded Systems. Eager To Learn, Build, And Contribute To 
+              Meaningful Projects.
             </p>
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap items-center gap-4 mb-12 animate-fade-up delay-300">
-              <Button 
-                variant="hero" 
-                size="lg"
-                onClick={() => scrollToSection('contact')}
+              <a
+                href="https://www.linkedin.com/in/rishik-yogan-0b91ba26a"
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                Hire Me
-              </Button>
+                <Button 
+                  variant="hero" 
+                  size="lg"
+                >
+                  Connect With Me
+                </Button>
+              </a>
               <Button 
                 variant="heroOutline" 
                 size="lg"

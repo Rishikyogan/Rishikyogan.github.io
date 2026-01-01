@@ -1,8 +1,8 @@
 const stats = [
   { number: '3+', label: 'Projects Completed' },
-  { number: '1+', label: 'Years Experience' },
-  { number: '5+', label: 'Technologies' },
-  { number: '100%', label: 'Client Satisfaction' },
+  { number: '8+', label: 'Technologies Learned' },
+  { number: '1', label: 'Internship Experience' },
+  { number: '∞', label: 'Passion to Learn' },
 ];
 
 const StatsSection = () => {
