@@ -1,13 +1,7 @@
 import { Button } from './ui/button';
+import { Linkedin } from 'lucide-react';
 
 const AboutSection = () => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <section id="about" className="relative overflow-hidden">
       <div className="section-container">
@@ -38,32 +32,40 @@ const AboutSection = () => {
           <div>
             <p className="text-primary font-medium mb-2 font-display tracking-wide">About Me</p>
             <h2 className="section-title">
-              I'm Rishik, A Developer
+              I'm Rishik, An Aspiring
               <br />
-              Based In <span className="text-primary">India</span>
+              <span className="text-primary">Developer</span>
             </h2>
             
             <div className="space-y-4 text-muted-foreground leading-relaxed mb-8">
               <p>
-                I've always been fascinated by the intersection of technology and practical problem-solving. 
-                Currently pursuing B.Tech in Information Technology at Sathyabama Institute of Science and Technology, 
-                I'm dedicated to building solutions that make a real difference.
+                I'm a B.Tech IT student at Sathyabama Institute of Science and Technology, 
+                passionate about building practical solutions through technology. Currently 
+                exploring the exciting world of Data Science while strengthening my 
+                Full Stack Development skills.
               </p>
               <p>
-                My journey spans from creating interactive web applications with modern JavaScript frameworks 
-                to interfacing sensors with microcontrollers and analyzing data for meaningful insights. 
-                I have strong foundations in Data Structures & Algorithms using Python and familiarity 
-                with machine learning basics.
+                My journey includes hands-on experience in Embedded Systems through an 
+                internship at NEEVEE Technologies, where I worked with sensors and 
+                microcontrollers. I have strong foundations in Data Structures & Algorithms 
+                using Python and I'm constantly learning new technologies to expand my skill set.
               </p>
             </div>
 
-            <Button 
-              variant="hero" 
-              size="lg"
-              onClick={() => scrollToSection('contact')}
+            <a
+              href="https://www.linkedin.com/in/rishik-yogan-0b91ba26a"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              Hire Me
-            </Button>
+              <Button 
+                variant="hero" 
+                size="lg"
+                className="gap-2"
+              >
+                <Linkedin size={18} />
+                Connect on LinkedIn
+              </Button>
+            </a>
           </div>
         </div>
       </div>
