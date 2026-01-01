@@ -8,7 +8,7 @@ const projects = [
     technologies: ['JavaScript', 'EJS', 'MongoDB', 'Firebase'],
     icon: Users,
     image: null,
-    github: 'https://github.com/Rishikyogan',
+    github: 'https://github.com/Rishikyogan/Mentor-s-Hub',
   },
   {
     title: 'AgriVision',
@@ -17,6 +17,7 @@ const projects = [
     technologies: ['Python', 'ML', 'Gemini API'],
     icon: Leaf,
     image: null,
+    github: 'https://github.com/Rishikyogan/Agri-Vision'
   },
   {
     title: 'Sales Performance Analysis',
@@ -24,6 +25,7 @@ const projects = [
     technologies: ['Python', 'Pandas', 'Data Analysis'],
     icon: BarChart3,
     image: null,
+    github: 'https://github.com/Rishikyogan'
   },
 ];
 
@@ -101,9 +103,9 @@ const ProjectsSection = () => {
         {/* View More */}
         <div className="text-center mt-12">
           <Button variant="heroOutline" asChild>
-            <a href="https://github.com/Rishikyogan" target="_blank" rel="noopener noreferrer" className="gap-2">
-              <Github size={18} />
-              View More on GitHub
+            <a href="https://drive.google.com/drive/folders/1WPj7Cmc7cdAzMD-Max9GPWbmgBzUNwnZ?usp=sharing" target="_blank" rel="noopener noreferrer" className="gap-2">
+            
+              Certification
               <ArrowUpRight size={16} />
             </a>
           </Button>

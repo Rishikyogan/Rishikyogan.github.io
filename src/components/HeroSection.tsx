@@ -11,7 +11,7 @@ const socialLinks = [
   {
     name: 'LinkedIn',
     icon: Linkedin,
-    href: 'https://www.linkedin.com/in/rishik-yogan-0b91ba26a',
+    href: 'https://www.linkedin.com/in/rishik-yogan-s-0b91ba26a',
     label: 'Connect',
   },
 ];
@@ -47,34 +47,40 @@ const HeroSection = () => {
 
             {/* Description */}
             <p className="text-muted-foreground text-lg mb-8 animate-fade-up delay-200 max-w-lg">
-              A B.Tech IT Student Exploring Full Stack Development, Data Science, 
-              And Embedded Systems. Eager To Learn, Build, And Contribute To 
+              A B.Tech IT Student Exploring Full Stack Development, Data Science,
+              And Embedded Systems. Eager To Learn, Build, And Contribute To
               Meaningful Projects.
             </p>
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap items-center gap-4 mb-12 animate-fade-up delay-300">
               <a
-                href="https://www.linkedin.com/in/rishik-yogan-0b91ba26a"
+                href="https://www.linkedin.com/in/rishik-yogan-s-0b91ba26a"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Button 
-                  variant="hero" 
+                <Button
+                  variant="hero"
                   size="lg"
                 >
                   Connect With Me
                 </Button>
               </a>
-              <Button 
-                variant="heroOutline" 
-                size="lg"
-                className="gap-2"
+              <a
+                href="https://drive.google.com/drive/folders/18OAfCUaV7PsS5vxjW-SU2gRquVPezM9o?usp=sharing"
+                download
               >
-                <Download size={18} />
-                Download CV
-                <ArrowRight size={16} />
-              </Button>
+                <Button
+                  variant="heroOutline"
+                  size="lg"
+                  className="gap-2"
+                >
+                  <Download size={18} />
+                   Resume
+                  <ArrowRight size={16} />
+                </Button>
+              </a>
+
             </div>
 
             {/* Social Links */}
@@ -102,14 +108,14 @@ const HeroSection = () => {
             <div className="relative">
               {/* Red background shape */}
               <div className="absolute -top-8 -right-8 w-72 h-72 md:w-96 md:h-96 bg-primary rounded-full" />
-              
+
               {/* Profile image container with curved cutout effect */}
               <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden border-4 border-background z-10">
                 <div className="w-full h-full bg-gradient-to-br from-muted to-card flex items-center justify-center">
                   <span className="text-8xl md:text-9xl font-bold text-gradient font-display">RY</span>
                 </div>
               </div>
-              
+
               {/* Decorative curved line */}
               <div className="absolute -bottom-4 -right-4 w-80 h-80 md:w-[420px] md:h-[420px] border-2 border-border rounded-full z-0" />
             </div>

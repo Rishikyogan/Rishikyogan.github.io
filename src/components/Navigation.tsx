@@ -89,7 +89,7 @@ const Navigation = () => {
           {/* CTA Button */}
           <div className="hidden md:block">
             <a
-              href="https://www.linkedin.com/in/rishik-yogan-0b91ba26a"
+              href="https://www.linkedin.com/in/rishik-yogan-s-0b91ba26a"
               target="_blank"
               rel="noopener noreferrer"
             >

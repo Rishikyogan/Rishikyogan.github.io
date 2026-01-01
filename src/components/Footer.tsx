@@ -18,14 +18,13 @@ const Footer = () => {
           </a>
 
           {/* Copyright */}
+          <p className="text-sm text-muted-foreground">rishikyogan48@gmail.com</p>
           <p className="text-sm text-muted-foreground">
-            © {currentYear} Rishik Yogan S. All rights reserved.
+            © {currentYear} Rishik Yogan Signing off 😉...
           </p>
+          
 
-          {/* Made with */}
-          <p className="text-sm text-muted-foreground flex items-center gap-1">
-            Made with <Heart size={14} className="text-primary fill-primary" /> in India
-          </p>
+         
         </div>
       </div>
     </footer>
